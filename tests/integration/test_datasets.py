@@ -39,13 +39,18 @@ def setup_test_log():
 
 
 def create_regrid_target_grid(filepath):
-    import xesmf
-    ds = xesmf.util.grid_global(1, 1, cf=True, lon1=360)
-    ds = ds.drop_vars("latitude_longitude")
+    """Create a 1x1 degree global grid for testing.
 
-    # GFS goes north -> south
-    ds = ds.sortby("lat", ascending=False)
-
+    Replaces xesmf.util.grid_global(1, 1, cf=True, lon1=360) with a
+    numpy/xarray-based equivalent that produces the same grid structure.
+    """
+    lat = np.arange(-89.5, 90.5, 1.0)
+    lon = np.arange(0.5, 360.5, 1.0)
+    ds = xr.Dataset({
+        "lat": ("lat", lat, {"units": "degrees_north"}),
+        "lon": ("lon", lon, {"units": "degrees_east"}),
+    })
+    ds = ds.sortby("lat", ascending=False)  # GFS goes north -> south
     ds.to_netcdf(filepath)
 
 def run_test(source, target):
@@ -210,7 +215,7 @@ def test_flattened_base_equals_anemoi(source):
                         xda.squeeze().values.flatten(),
                         ads["data"].sel(variable=idx, time=itime, ensemble=imember).squeeze().values.flatten(),
                     )
-                    
+
 @pytest.mark.dependency()
 @pytest.mark.parametrize("target", _nrt_targets)
 @pytest.mark.parametrize("source", _nrt_sources)
@@ -229,7 +234,7 @@ def test_forcings_logic_anemoi_inference(source):
     ds = xr.open_zarr(
         os.path.join(_local_path, source, "anemoi_inference_with_forcings", "dataset.zarr"), decode_timedelta=True
     )
-    
+
     # test that there are no nans in forcings for whole length of dataset
     # don't need to test them all
     forcings_to_test = ["cos_latitude","sin_latitude","lsm"]
@@ -238,7 +243,7 @@ def test_forcings_logic_anemoi_inference(source):
         xda = ds["data"].sel(variable=idx)
         # should be no nans in the array
         assert not xda.isnull().any(), "NaNs found in forcings"
-        
+
     # SHOULD be nans after inital conditions for prognostics
     # t2m is almost certainly always going to be in our datasets?
     variables_to_test = ["t2m"]

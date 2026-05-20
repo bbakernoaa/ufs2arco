@@ -45,8 +45,11 @@ It is possible to install ufs2arco from pypi via::
     pip install ufs2arco
 
 However, this will not come with the MPI or
-`xesmf <https://xesmf.readthedocs.io/en/stable/>`_
+`xregrid <https://github.com/noaa-emc/xregrid>`_
 dependencies, since these need to be installed from conda-forge.
+Note that xregrid requires `esmpy <https://earthsystemmodeling.org/esmpy/>`_
+from conda-forge. Users needing regridding support should install esmpy through
+the ``environment.yaml`` file.
 
 
 Running Example Notebooks or Building the Documentation Locally

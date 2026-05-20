@@ -11,7 +11,6 @@ dependencies:
     - netCDF4
     - h5netcdf
     - zarr<3
-    - cfgrib
     - bottleneck
     - flox
     - dask[complete]
@@ -27,7 +26,7 @@ dependencies:
     - nbsphinx
     - sphinx-book-theme
 # regrid
-    - xesmf
+    - esmpy
 # developer
     - setuptools_scm>=8
     - pytest
@@ -35,3 +34,8 @@ dependencies:
     - coverage
 # mpi, commented out b/c it really depends on the system
 #    - mpi4py
+# pip installs (from git repos)
+    - pip
+    - pip:
+        - git+https://github.com/NOAA-MDL/grib2io.git
+        - git+https://github.com/noaa-emc/xregrid.git

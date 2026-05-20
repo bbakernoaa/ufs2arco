@@ -16,7 +16,7 @@ dependencies = [
     "netCDF4",
     "h5netcdf",
     "zarr<3",
-    "cfgrib",
+    "grib2io @ git+https://github.com/NOAA-MDL/grib2io.git",
     "bottleneck",
     "flox",
     "dask[complete]",
@@ -30,7 +30,7 @@ documentation = [
     "jupyter", "nbsphinx", "sphinx-book-theme", "matplotlib",
 ]
 regrid = [
-    "xesmf",
+    "xregrid @ git+https://github.com/noaa-emc/xregrid.git",
 ]
 mpi = [
     "mpi4py",

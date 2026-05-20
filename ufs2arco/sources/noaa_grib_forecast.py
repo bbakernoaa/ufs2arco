@@ -5,7 +5,16 @@ from typing import Optional
 import fsspec
 
 import pandas as pd
+import numpy as np
 import xarray as xr
+
+from ._grib2io_reader import open_grib2_dataset
+
+try:
+    import grib2io  # noqa: F401
+    _has_grib2io = True
+except ImportError:
+    _has_grib2io = False
 
 logger = logging.getLogger("ufs2arco")
 
@@ -49,6 +58,7 @@ class NOAAGribForecastData:
         use_nearest_levels: Optional[bool] = False,
         slices: Optional[dict] = None,
         accum_hrs: Optional[dict] = None,
+        use_zarr_refs: Optional[bool] = False,
     ) -> None:
         path = os.path.join(
             os.path.dirname(__file__),
@@ -56,6 +66,8 @@ class NOAAGribForecastData:
         )
         with open(path, "r") as f:
             self._varmeta = yaml.safe_load(f)
+
+        self._use_zarr_refs = use_zarr_refs
 
         # for accumulated variables
         if accum_hrs is not None:
@@ -139,6 +151,12 @@ class NOAAGribForecastData:
         open_static_vars: bool,
         cache_dir: Optional[str] = None,
     ) -> xr.Dataset:
+
+        if not _has_grib2io:
+            raise ImportError(
+                "grib2io is required for reading GRIB2 files. "
+                "Install it with: pip install grib2io"
+            )
 
         # 1. cache the grib files for this date, member, fhr
         cached_files = {}
@@ -231,13 +249,30 @@ class NOAAGribForecastData:
                 fbk = self._varmeta[altname]["filter_by_keys"].copy()
 
         try:
-            xds = xr.open_dataset(
+            # Determine the expected variable name in the returned dataset.
+            # If there's an original_name, grib2io will return the grib2io shortName
+            # which we want renamed to original_name (then the code below renames to varname).
+            # If no original_name, we want the variable named as varname directly.
+            original_name = self._varmeta[varname].get("original_name", None)
+            if use_altname:
+                target = altname
+            elif original_name is not None:
+                target = original_name
+            else:
+                target = varname
+
+            xds = open_grib2_dataset(
                 file,
-                engine="cfgrib",
                 filter_by_keys=fbk,
                 decode_timedelta=True,
+                target_varname=target,
+                use_zarr_refs=self._use_zarr_refs,
             )
         except:
+            logger.warning(f"{self.name}._open_single_variable: unable to read varname = {varname} at dims = {dims}")
+            return None
+
+        if xds is None:
             logger.warning(f"{self.name}._open_single_variable: unable to read varname = {varname} at dims = {dims}")
             return None
 
@@ -246,7 +281,7 @@ class NOAAGribForecastData:
             ameta = self._varmeta[altname]
             msg = f"Found variable with alternative name which we are in time bounds for: {altname}\n" +\
                 f"\t- renaming {altname} -> {varname}\n" +\
-                f"\t- updating paramId {ameta['filter_by_keys']['paramId']} -> {vmeta['filter_by_keys']['paramId']}\n" +\
+                f"\t- updating shortName {ameta['filter_by_keys'].get('shortName')} -> {vmeta['filter_by_keys'].get('shortName')}\n" +\
                 f"\t- updating GRIB_shortName, GRIB_cfVarName {altname} -> {varname}\n" +\
                 f"\t- updating GRIB_name, long_name {ameta['long_name']} -> {vmeta['long_name']}"
             logger.warning(msg)
@@ -254,7 +289,6 @@ class NOAAGribForecastData:
             xds = xds.rename({altname: varname})
             xds[varname].attrs.update(
                 {
-                    "GRIB_paramId": vmeta["filter_by_keys"]["paramId"],
                     "GRIB_shortName": varname,
                     "GRIB_cfVarName": varname,
                     "GRIB_name": vmeta["long_name"],
@@ -348,7 +382,7 @@ class NOAAGribForecastData:
             # handle lead_time/fhr coordinates
             xds = xds.expand_dims(["t0", "lead_time"])
             xds["fhr"] = xr.DataArray(
-                [int(lt / 1e9 / 3600) for lt in xds["lead_time"].values],
+                [int(lt / np.timedelta64(1, "h")) for lt in xds["lead_time"].values],
                 coords=xds["lead_time"].coords,
                 attrs={
                     "long_name": "hours since initial time",
@@ -374,11 +408,18 @@ class NOAAGribForecastData:
             dims (dict): e.g. {"t0": "2020-01-01T00", "fhr": 0}
             file_suffix (str): e.g. "a", "b", "prs", etc
             cache_dir (str): path to caching the grib file
-            kwargs: passed to xarray.open_dataset
+            kwargs: passed to xarray.open_dataset. Supports filter_by_keys
+                (cfgrib-style) which will be translated to grib2io filters.
 
         Returns:
             xr.Dataset: with the contents of the grib file, after some minimal postprocessing
         """
+
+        if not _has_grib2io:
+            raise ImportError(
+                "grib2io is required for reading GRIB2 files. "
+                "Install it with: pip install grib2io"
+            )
 
         file = self._open_local(dims, file_suffix, cache_dir)
         if file is None:
@@ -386,11 +427,31 @@ class NOAAGribForecastData:
 
         if "decode_timedelta" not in kwargs:
             kwargs["decode_timedelta"] = True
-        xds = xr.open_dataset(
-            file,
-            engine="cfgrib",
-            **kwargs,
-        )
+
+        # Extract filter_by_keys and translate to grib2io filters format
+        filter_by_keys = kwargs.pop("filter_by_keys", None)
+        decode_timedelta = kwargs.pop("decode_timedelta", True)
+
+        if filter_by_keys is not None:
+            xds = open_grib2_dataset(
+                file,
+                filter_by_keys=filter_by_keys,
+                decode_timedelta=decode_timedelta,
+                use_zarr_refs=self._use_zarr_refs,
+            )
+            if xds is None:
+                return None
+        else:
+            try:
+                xds = xr.open_dataset(
+                    file,
+                    engine="grib2io",
+                    decode_timedelta=decode_timedelta,
+                    **kwargs,
+                )
+            except Exception as e:
+                logger.warning(f"Failed to open GRIB2 file {file}: {e}")
+                return None
         if "isobaricInhPa" in xds.coords:
             if len(xds.dims) < 3:
                 vv = xds["isobaricInhPa"].values
@@ -422,7 +483,7 @@ class NOAAGribForecastData:
         if "lead_time" in xds:
             xds = xds.expand_dims("lead_time")
             xds["fhr"] = xr.DataArray(
-                [int(lt / 1e9 / 3600) for lt in xds["lead_time"].values],
+                [int(lt / np.timedelta64(1, "h")) for lt in xds["lead_time"].values],
                 coords=xds["lead_time"].coords,
                 attrs={
                     "long_name": "hours since initial time",

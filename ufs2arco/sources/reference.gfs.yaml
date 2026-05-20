@@ -2,18 +2,18 @@ SUNSD:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 7001292
     stepType: instant
     typeOfLevel: surface
+    shortName: SUNSD
   forecast_only: false
   long_name: Sunshine Duration
 accum_acpcp:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 3063
     stepType: accum
     typeOfLevel: surface
+    shortName: ACPCP
   forecast_only: true
   long_name: Convective precipitation (water) accumulated over forecast
   original_name: acpcp
@@ -21,9 +21,9 @@ accum_tp:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 228228
     stepType: accum
     typeOfLevel: surface
+    shortName: APCP
   forecast_only: true
   long_name: Total Precipitation accumulated over forecast
   original_name: tp
@@ -31,9 +31,9 @@ accum_watr:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260181
     stepType: accum
     typeOfLevel: surface
+    shortName: WATR
   forecast_only: true
   long_name: Water runoff accumulated over forecast
   original_name: watr
@@ -42,8 +42,8 @@ aptmp2:
   - ''
   filter_by_keys:
     level: 2
-    paramId: 260255
     typeOfLevel: heightAboveGround
+    shortName: APTMP
   forecast_only: false
   long_name: 2 metre Apparent temperature
   original_name: aptmp
@@ -51,18 +51,18 @@ avg_al:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 235263
     stepType: avg
     typeOfLevel: surface
+    shortName: ALBDO
   forecast_only: true
   long_name: Time-mean forecast albedo
 avg_cduvb:
   file_suffixes:
   - b
   filter_by_keys:
-    paramId: 260341
     stepType: avg
     typeOfLevel: surface
+    shortName: CDUVB
   forecast_only: true
   long_name: Time-mean Clear sky UV-B downward solar flux
   original_name: cduvb
@@ -70,9 +70,9 @@ avg_cfrzr:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260030
     stepType: avg
     typeOfLevel: surface
+    shortName: CFRZR
   forecast_only: true
   long_name: Time-mean Categorical freezing rain
   original_name: cfrzr
@@ -80,9 +80,9 @@ avg_cicep:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260031
     stepType: avg
     typeOfLevel: surface
+    shortName: CICEP
   forecast_only: true
   long_name: Time-mean Categorical ice pellets
   original_name: cicep
@@ -90,9 +90,9 @@ avg_cpr:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260033
     stepType: avg
     typeOfLevel: surface
+    shortName: CPRAT
   forecast_only: true
   long_name: Time-mean Convective precipitation rate
   original_name: cpr
@@ -100,9 +100,9 @@ avg_crain:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260029
     stepType: avg
     typeOfLevel: surface
+    shortName: CRAIN
   forecast_only: true
   long_name: Time-mean Categorical rain
   original_name: crain
@@ -110,9 +110,9 @@ avg_csnow:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260032
     stepType: avg
     typeOfLevel: surface
+    shortName: CSNOW
   forecast_only: true
   long_name: Time-mean Categorical snow
   original_name: csnow
@@ -120,9 +120,9 @@ avg_duvb:
   file_suffixes:
   - b
   filter_by_keys:
-    paramId: 260340
     stepType: avg
     typeOfLevel: surface
+    shortName: DUVB
   forecast_only: true
   long_name: Time-mean UV-B downward solar flux
   original_name: duvb
@@ -130,9 +130,9 @@ avg_gflux:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260186
     stepType: avg
     typeOfLevel: surface
+    shortName: GFLUX
   forecast_only: true
   long_name: Time-mean Ground heat flux
   original_name: gflux
@@ -140,9 +140,9 @@ avg_iegwss:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260081
     stepType: avg
     typeOfLevel: surface
+    shortName: U-GWD
   forecast_only: true
   long_name: Time-mean Instantaneous eastward gravity wave surface stress
   original_name: iegwss
@@ -150,9 +150,9 @@ avg_ingwss:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260082
     stepType: avg
     typeOfLevel: surface
+    shortName: V-GWD
   forecast_only: true
   long_name: Time-mean Instantaneous northward gravity wave surface stress
   original_name: ingwss
@@ -160,18 +160,18 @@ avg_ishf:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 235033
     stepType: avg
     typeOfLevel: surface
+    shortName: SHTFL
   forecast_only: true
   long_name: Time-mean surface sensible heat flux
 avg_prate:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 3059
     stepType: avg
     typeOfLevel: surface
+    shortName: PRATE
   forecast_only: true
   long_name: Time-mean Precipitation rate
   original_name: prate
@@ -179,9 +179,9 @@ avg_sdlwrf:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260097
     stepType: avg
     typeOfLevel: surface
+    shortName: DLWRF
   forecast_only: true
   long_name: Time-mean Surface downward long-wave radiation flux
   original_name: sdlwrf
@@ -189,9 +189,9 @@ avg_sdswrf:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260087
     stepType: avg
     typeOfLevel: surface
+    shortName: DSWRF
   forecast_only: true
   long_name: Time-mean Surface downward short-wave radiation flux
   original_name: sdswrf
@@ -199,18 +199,18 @@ avg_slhtf:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 235034
     stepType: avg
     typeOfLevel: surface
+    shortName: LHTFL
   forecast_only: true
   long_name: Time-mean surface latent heat flux
 avg_sulwrf:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260098
     stepType: avg
     typeOfLevel: surface
+    shortName: ULWRF
   forecast_only: true
   long_name: Time-mean Surface upward long-wave radiation flux
   original_name: sulwrf
@@ -218,9 +218,9 @@ avg_suswrf:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260088
     stepType: avg
     typeOfLevel: surface
+    shortName: USWRF
   forecast_only: true
   long_name: Time-mean Surface upward short-wave radiation flux
   original_name: suswrf
@@ -228,54 +228,54 @@ avg_utaua:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 141101
     stepType: avg
     typeOfLevel: surface
+    shortName: UFLX
   forecast_only: true
   long_name: Time-mean U-component of atmospheric surface momentum flux
 avg_vtaua:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 141102
     stepType: avg
     typeOfLevel: surface
+    shortName: VFLX
   forecast_only: true
   long_name: Time-mean V-component of atmospheric surface momentum flux
 cape:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 59
     stepType: instant
     typeOfLevel: surface
+    shortName: CAPE
   forecast_only: false
   long_name: Convective available potential energy
 cin:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 228001
     stepType: instant
     typeOfLevel: surface
+    shortName: CIN
   forecast_only: false
   long_name: Convective inhibition
 cnwat:
   file_suffixes:
   - b
   filter_by_keys:
-    paramId: 260189
     stepType: instant
     typeOfLevel: surface
+    shortName: CNWAT
   forecast_only: false
   long_name: Plant canopy surface water
 cpofp:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260035
     stepType: instant
     typeOfLevel: surface
+    shortName: CPOFP
   forecast_only: false
   long_name: Percent frozen precipitation
 d2m:
@@ -283,17 +283,17 @@ d2m:
   - ''
   filter_by_keys:
     level: 2
-    paramId: 168
     typeOfLevel: heightAboveGround
+    shortName: DPT
   forecast_only: false
   long_name: 2 metre dewpoint temperature
 fldcp:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260483
     stepType: instant
     typeOfLevel: surface
+    shortName: FLDCP
   forecast_only: false
   long_name: Field Capacity
 gh:
@@ -301,70 +301,70 @@ gh:
   - ''
   - b
   filter_by_keys:
-    paramId: 156
     typeOfLevel: isobaricInhPa
+    shortName: HGT
   forecast_only: false
   long_name: Geopotential height
 gust:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260065
     stepType: instant
     typeOfLevel: surface
+    shortName: GUST
   forecast_only: false
   long_name: Wind speed (gust)
 hindex:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260256
     stepType: instant
     typeOfLevel: surface
+    shortName: HINDEX
   forecast_only: false
   long_name: Haines Index
 lftx:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260127
     stepType: instant
     typeOfLevel: surface
+    shortName: LFTX
   forecast_only: false
   long_name: Surface lifted index
 lftx4:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260128
     stepType: instant
     typeOfLevel: surface
+    shortName: 4LFTX
   forecast_only: false
   long_name: Best (4-layer) lifted index
 lsm:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 172
     stepType: instant
     typeOfLevel: surface
+    shortName: LAND
   forecast_only: false
   long_name: Land-sea mask
 mslet:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260317
     typeOfLevel: meanSea
+    shortName: MSLET
   forecast_only: false
   long_name: MSLP (Eta model reduction)
 orog:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 228002
     stepType: instant
     typeOfLevel: surface
+    shortName: HGT
   forecast_only: false
   long_name: Orography
 pres80:
@@ -372,8 +372,8 @@ pres80:
   - ''
   filter_by_keys:
     level: 80
-    paramId: 54
     typeOfLevel: heightAboveGround
+    shortName: PRES
   forecast_only: false
   long_name: 80 metre Pressure
   original_name: pres
@@ -381,8 +381,8 @@ prmsl:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260074
     typeOfLevel: meanSea
+    shortName: PRMSL
   forecast_only: false
   long_name: Pressure reduced to MSL
 q:
@@ -390,8 +390,8 @@ q:
   - ''
   - b
   filter_by_keys:
-    paramId: 133
     typeOfLevel: isobaricInhPa
+    shortName: SPFH
   forecast_only: false
   long_name: Specific humidity
 q80:
@@ -399,8 +399,8 @@ q80:
   - ''
   filter_by_keys:
     level: 80
-    paramId: 133
     typeOfLevel: heightAboveGround
+    shortName: SPFH
   forecast_only: false
   long_name: 80 metre Specific humidity
   original_name: q
@@ -409,26 +409,26 @@ r2:
   - ''
   filter_by_keys:
     level: 2
-    paramId: 260242
     typeOfLevel: heightAboveGround
+    shortName: RH
   forecast_only: false
   long_name: 2 metre relative humidity
 sde:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 3066
     stepType: instant
     typeOfLevel: surface
+    shortName: SNOD
   forecast_only: false
   long_name: Snow depth
 sdwe:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260056
     stepType: instant
     typeOfLevel: surface
+    shortName: WEASD
   forecast_only: false
   long_name: Water equivalent of accumulated snow depth (deprecated)
 sh2:
@@ -436,35 +436,35 @@ sh2:
   - ''
   filter_by_keys:
     level: 2
-    paramId: 174096
     typeOfLevel: heightAboveGround
+    shortName: SPFH
   forecast_only: false
   long_name: 2 metre specific humidity
 siconc:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 31
     stepType: instant
     typeOfLevel: surface
+    shortName: ICEC
   forecast_only: false
   long_name: Sea ice area fraction
 sithick:
   file_suffixes:
   - b
   filter_by_keys:
-    paramId: 262000
     stepType: instant
     typeOfLevel: surface
+    shortName: ICETK
   forecast_only: false
   long_name: Sea ice thickness
 sp:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 134
     stepType: instant
     typeOfLevel: surface
+    shortName: PRES
   forecast_only: false
   long_name: Surface pressure
 t:
@@ -472,8 +472,8 @@ t:
   - ''
   - b
   filter_by_keys:
-    paramId: 130
     typeOfLevel: isobaricInhPa
+    shortName: TMP
   forecast_only: false
   long_name: Temperature
 t100:
@@ -481,8 +481,8 @@ t100:
   - ''
   filter_by_keys:
     level: 100
-    paramId: 130
     typeOfLevel: heightAboveGround
+    shortName: TMP
   forecast_only: false
   long_name: 100 metre Temperature
   original_name: t
@@ -491,8 +491,8 @@ t2m:
   - ''
   filter_by_keys:
     level: 2
-    paramId: 167
     typeOfLevel: heightAboveGround
+    shortName: TMP
   forecast_only: false
   long_name: 2 metre temperature
 t80:
@@ -500,8 +500,8 @@ t80:
   - ''
   filter_by_keys:
     level: 80
-    paramId: 130
     typeOfLevel: heightAboveGround
+    shortName: TMP
   forecast_only: false
   long_name: 80 metre Temperature
   original_name: t
@@ -509,9 +509,9 @@ t_surface:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 130
     stepType: instant
     typeOfLevel: surface
+    shortName: TMP
   forecast_only: false
   long_name: Temperature at surface
   original_name: t
@@ -520,8 +520,8 @@ tmax2:
   - ''
   filter_by_keys:
     level: 2
-    paramId: 3015
     typeOfLevel: heightAboveGround
+    shortName: TMAX
   forecast_only: true
   long_name: 2 metre Maximum temperature
   original_name: tmax
@@ -530,8 +530,8 @@ tmin2:
   - ''
   filter_by_keys:
     level: 2
-    paramId: 3016
     typeOfLevel: heightAboveGround
+    shortName: TMIN
   forecast_only: true
   long_name: 2 metre Minimum temperature
   original_name: tmin
@@ -540,8 +540,8 @@ u:
   - ''
   - b
   filter_by_keys:
-    paramId: 131
     typeOfLevel: isobaricInhPa
+    shortName: UGRD
   forecast_only: false
   long_name: U component of wind
 u10:
@@ -549,8 +549,8 @@ u10:
   - ''
   filter_by_keys:
     level: 10
-    paramId: 165
     typeOfLevel: heightAboveGround
+    shortName: UGRD
   forecast_only: false
   long_name: 10 metre U wind component
 u100:
@@ -558,8 +558,8 @@ u100:
   - ''
   filter_by_keys:
     level: 100
-    paramId: 228246
     typeOfLevel: heightAboveGround
+    shortName: UGRD
   forecast_only: false
   long_name: 100 metre U wind component
 u80:
@@ -567,8 +567,8 @@ u80:
   - ''
   filter_by_keys:
     level: 80
-    paramId: 131
     typeOfLevel: heightAboveGround
+    shortName: UGRD
   forecast_only: false
   long_name: 80 metre U component of wind
   original_name: u
@@ -577,8 +577,8 @@ v:
   - ''
   - b
   filter_by_keys:
-    paramId: 132
     typeOfLevel: isobaricInhPa
+    shortName: VGRD
   forecast_only: false
   long_name: V component of wind
 v10:
@@ -586,8 +586,8 @@ v10:
   - ''
   filter_by_keys:
     level: 10
-    paramId: 166
     typeOfLevel: heightAboveGround
+    shortName: VGRD
   forecast_only: false
   long_name: 10 metre V wind component
 v100:
@@ -595,8 +595,8 @@ v100:
   - ''
   filter_by_keys:
     level: 100
-    paramId: 228247
     typeOfLevel: heightAboveGround
+    shortName: VGRD
   forecast_only: false
   long_name: 100 metre V wind component
 v80:
@@ -604,8 +604,8 @@ v80:
   - ''
   filter_by_keys:
     level: 80
-    paramId: 132
     typeOfLevel: heightAboveGround
+    shortName: VGRD
   forecast_only: false
   long_name: 80 metre V component of wind
   original_name: v
@@ -614,16 +614,16 @@ w:
   - ''
   - b
   filter_by_keys:
-    paramId: 135
     typeOfLevel: isobaricInhPa
+    shortName: VVEL
   forecast_only: false
   long_name: Vertical velocity
 wilt:
   file_suffixes:
   - ''
   filter_by_keys:
-    paramId: 260442
     stepType: instant
     typeOfLevel: surface
+    shortName: WILT
   forecast_only: false
   long_name: Wilting Point

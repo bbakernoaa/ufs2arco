@@ -8,7 +8,7 @@ import cf_xarray as cfxr
 from .ufsregridder import UFSRegridder
 
 try:
-    import xesmf as xe
+    from xregrid import Regridder
 except ImportError:
     pass
 
@@ -100,7 +100,7 @@ class MOM6Regridder(UFSRegridder):
         ds_rot =  grid_in[['cos_rot','sin_rot']]
 
         return ds_in_t, ds_in_u, ds_in_v, ds_rot
-    
+
     def create_grid_out(
         self,
         lats: np.array,
@@ -132,7 +132,7 @@ class MOM6Regridder(UFSRegridder):
         grid_out = grid_out.drop_vars(["lat_bounds", "lon_bounds"])
 
         return grid_out
-    
+
     def _create_regridder(self, ds_in: xr.Dataset) -> None:
 
         # create rotation dataset
@@ -175,7 +175,7 @@ class MOM6Regridder(UFSRegridder):
         # create regridding instances
         periodic = self.config["periodic"]
         reuse = os.path.exists(wfiles["weights_file_t2t"])
-        self.rg_tt = xe.Regridder(
+        self.rg_tt = Regridder(
             ds_in_t,
             grid_out,
             interp_method,
@@ -186,7 +186,7 @@ class MOM6Regridder(UFSRegridder):
         )
         if self.ds_rot is not None:
             reuse = os.path.exists(wfiles["weights_file_u2t"])
-            self.rg_ut = xe.Regridder(
+            self.rg_ut = Regridder(
                 ds_in_u,
                 ds_in_t,
                 interp_method,
@@ -196,7 +196,7 @@ class MOM6Regridder(UFSRegridder):
                 unmapped_to_nan=True,
             )
             reuse = os.path.exists(wfiles["weights_file_v2t"])
-            self.rg_vt = xe.Regridder(
+            self.rg_vt = Regridder(
                 ds_in_v,
                 ds_in_t,
                 interp_method,

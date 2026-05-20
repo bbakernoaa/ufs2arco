@@ -3,8 +3,8 @@ d2m:
   - b
   filter_by_keys:
     level: 2
-    paramId: 168
     typeOfLevel: heightAboveGround
+    shortName: DPT
   forecast_only: false
   long_name: 2 metre dewpoint temperature
 gh:
@@ -12,32 +12,32 @@ gh:
   - a
   - b
   filter_by_keys:
-    paramId: 156
     typeOfLevel: isobaricInhPa
+    shortName: HGT
   forecast_only: false
   long_name: Geopotential height
 lsm:
   file_suffixes:
   - b
   filter_by_keys:
-    paramId: 172
     typeOfLevel: surface
+    shortName: LAND
   forecast_only: false
   long_name: Land-sea mask
 orog:
   file_suffixes:
   - a
   filter_by_keys:
-    paramId: 228002
     typeOfLevel: surface
+    shortName: HGT
   forecast_only: false
   long_name: Orography
 q:
   file_suffixes:
   - b
   filter_by_keys:
-    paramId: 133
     typeOfLevel: isobaricInhPa
+    shortName: SPFH
   forecast_only: false
   long_name: Specific humidity
 sh2:
@@ -45,16 +45,16 @@ sh2:
   - b
   filter_by_keys:
     level: 2
-    paramId: 174096
     typeOfLevel: heightAboveGround
+    shortName: SPFH
   forecast_only: false
   long_name: 2 metre specific humidity
 sp:
   file_suffixes:
   - a
   filter_by_keys:
-    paramId: 134
     typeOfLevel: surface
+    shortName: PRES
   forecast_only: false
   long_name: Surface pressure
 t:
@@ -62,8 +62,8 @@ t:
   - a
   - b
   filter_by_keys:
-    paramId: 130
     typeOfLevel: isobaricInhPa
+    shortName: TMP
   forecast_only: false
   long_name: Temperature
 t2m:
@@ -71,8 +71,8 @@ t2m:
   - a
   filter_by_keys:
     level: 2
-    paramId: 167
     typeOfLevel: heightAboveGround
+    shortName: TMP
   forecast_only: false
   long_name: 2 metre temperature
 u:
@@ -80,8 +80,8 @@ u:
   - a
   - b
   filter_by_keys:
-    paramId: 131
     typeOfLevel: isobaricInhPa
+    shortName: UGRD
   forecast_only: false
   long_name: U component of wind
 u10:
@@ -89,8 +89,8 @@ u10:
   - a
   filter_by_keys:
     level: 10
-    paramId: 165
     typeOfLevel: heightAboveGround
+    shortName: UGRD
   forecast_only: false
   long_name: 10 metre U wind component
 v:
@@ -98,8 +98,8 @@ v:
   - a
   - b
   filter_by_keys:
-    paramId: 132
     typeOfLevel: isobaricInhPa
+    shortName: VGRD
   forecast_only: false
   long_name: V component of wind
 v10:
@@ -107,8 +107,8 @@ v10:
   - a
   filter_by_keys:
     level: 10
-    paramId: 166
     typeOfLevel: heightAboveGround
+    shortName: VGRD
   forecast_only: false
   long_name: 10 metre V wind component
 w:
@@ -116,7 +116,7 @@ w:
   - a
   - b
   filter_by_keys:
-    paramId: 135
     typeOfLevel: isobaricInhPa
+    shortName: VVEL
   forecast_only: false
   long_name: Vertical velocity

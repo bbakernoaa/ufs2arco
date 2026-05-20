@@ -7,7 +7,7 @@ import numpy as np
 from .ufsregridder import UFSRegridder
 
 try:
-    import xesmf as xe
+    from xregrid import Regridder
 except ImportError:
     pass
 
@@ -94,7 +94,7 @@ class CICE6Regridder(UFSRegridder):
         # create regridding instances
         periodic = self.config["periodic"]
         reuse = os.path.exists(wfiles["weights_file_t2t"])
-        self.rg_tt = xe.Regridder(
+        self.rg_tt = Regridder(
             ds_in_t,
             grid_out,
             interp_method,
@@ -104,7 +104,7 @@ class CICE6Regridder(UFSRegridder):
         )
         if self.ds_rot is not None:
             reuse = os.path.exists(wfiles["weights_file_u2t"])
-            self.rg_ut = xe.Regridder(
+            self.rg_ut = Regridder(
                 ds_in_u,
                 ds_in_t,
                 interp_method,

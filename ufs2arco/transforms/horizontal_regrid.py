@@ -10,11 +10,11 @@ import xarray as xr
 import cf_xarray as cfxr
 
 try:
-    import xesmf
+    import xregrid
 
-    _has_xesmf = True
+    _has_xregrid = True
 except ImportError:
-    _has_xesmf = False
+    _has_xregrid = False
 
 from ufs2arco.regrid.gaussian_grid import gaussian_latitudes
 
@@ -28,10 +28,16 @@ def horizontal_regrid(
     source_is_on_gaussian_grid: bool = False,
 ):
 
+    if not _has_xregrid:
+        raise ImportError(
+            "Cannot import xregrid. Install with 'pip install xregrid',"
+            " or use the environment.yaml file to install via conda."
+        )
+
     kw = {} if open_target_kwargs is None else open_target_kwargs
     ds_out = xr.open_dataset(os.path.expandvars(target_grid_path), **kw)
 
-    # required for xesmf
+    # required for xregrid
     rename = {"longitude": "lon", "latitude": "lat"}
     for key, val in rename.items():
         if key in xds:
@@ -50,7 +56,7 @@ def horizontal_regrid(
         kw["reuse_weights"] = kw.get("reuse_weights", True)
     else:
         kw["reuse_weights"] = False
-        logger.info(f"ufs2arco.transforms.horizontal_regrid: couldn't find xesmf weights filename {filename}, they'll be computed now.")
+        logger.info(f"ufs2arco.transforms.horizontal_regrid: couldn't find xregrid weights filename {filename}, they'll be computed now.")
 
     # check if bounds are there
     if "lat_b" not in xds and "lon_b" not in xds:
@@ -60,22 +66,45 @@ def horizontal_regrid(
         if not os.path.isfile(filename):
             logger.info(f"ufs2arco.transforms.horizontal_regrid: computed bounds are\nLongitude\n{xds.lon_b}\nLatitude\n{xds.lat_b}")
 
+    # xregrid requires bounds on the target grid for conservative regridding
+    if "lat_b" not in ds_out and "lon_b" not in ds_out:
+        if kw.get("method", "bilinear") == "conservative":
+            ds_out = get_bounds(ds_out)
+
     # check input_array for c_contiguous or not
     xds = maybe_make_dataset_c_contiguous(xds)
 
     # do the work
-    regridder = xesmf.Regridder(
-        ds_in=xds,
-        ds_out=ds_out,
+    regridder = xregrid.Regridder(
+        source_grid_ds=xds,
+        target_grid_ds=ds_out,
         **kw,
     )
-    ds_out = regridder(xds, keep_attrs=True)
+
+    # Save weights if they were just computed (not reused)
+    if not kw.get("reuse_weights", False) or not os.path.isfile(filename):
+        regridder._save_weights()
+
+    # Preserve variable attributes (xregrid doesn't have keep_attrs)
+    original_attrs = {name: xds[name].attrs.copy() for name in xds.data_vars}
+    ds_out = regridder(xds)
+    for name in ds_out.data_vars:
+        if name in original_attrs:
+            ds_out[name].attrs = original_attrs[name]
 
     # ds_out has the lat/lon boundaries from input dataset
     # remove these because it doesn't make sense anymore
-    ds_out = ds_out.drop_vars(["lat_b", "lon_b"])
+    ds_out = ds_out.drop_vars(["lat_b", "lon_b"], errors="ignore")
 
-    # this one is a weird one, created by xesmf's global grid util creator
+    # xregrid may add vertex dimensions from bounds computation; remove them
+    for vdim in ["lat_vertices", "lon_vertices", "bounds"]:
+        if vdim in ds_out.dims and vdim not in ds_out.data_vars:
+            # Drop any coordinates/variables that use this dimension
+            to_drop = [v for v in ds_out.coords if vdim in ds_out[v].dims]
+            if to_drop:
+                ds_out = ds_out.drop_vars(to_drop, errors="ignore")
+
+    # this one is a weird one, created by the global grid util creator
     if "latitude_longitude" in ds_out:
         if np.isnan(ds_out["latitude_longitude"]):
             ds_out = ds_out.drop_vars("latitude_longitude")
@@ -119,7 +148,7 @@ def create_output_dataset(lat, lon, is_gaussian):
     return get_bounds(xds, is_gaussian)
 
 def maybe_make_dataset_c_contiguous(xds: xr.Dataset) -> xr.Dataset:
-    """xesmf expects arrays to be C_CONTIGUOUS, conforming to python data standards.
+    """xregrid expects arrays to be C_CONTIGUOUS, conforming to python data standards.
     However, GCM data is often F_CONTIGUOUS, since most numerical cores are in fortran.
     Deal with that here...
 

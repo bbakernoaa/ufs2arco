@@ -7,12 +7,12 @@ import warnings
 from .gaussian_grid import gaussian_latitudes
 
 try:
-    from xesmf import Regridder
+    from xregrid import Regridder
 
-    _has_xesmf = True
+    _has_xregrid = True
 except ImportError:
     Regridder = None
-    _has_xesmf = False
+    _has_xregrid = False
 
 
 class UFSRegridder(ABC):
@@ -59,10 +59,10 @@ class UFSRegridder(ABC):
         Initialize the UFSRegridder object.
         """
 
-        if not _has_xesmf:
+        if not _has_xregrid:
             raise ImportError(
-                f"Cannot import xesmf. Install with 'conda install -c conda-forge xesmf',"
-                f" and note the environment must be deactivated and reactivated"
+                "Cannot import xregrid. Install with 'pip install xregrid',"
+                " and note that xregrid requires esmpy which is available via conda-forge."
             )
 
         super(UFSRegridder, self).__init__()
@@ -87,7 +87,7 @@ class UFSRegridder(ABC):
     @abstractmethod
     def _create_regridder(self, ds_in: xr.Dataset) -> None:
         """
-        Create regridder: computes weights and creates three xesmf.Regridder instances.
+        Create regridder: computes weights and creates xregrid.Regridder instances.
         Args:
             ds_in (xarray.Dataset): xarray dataset needed for creating the regridder.
         """
@@ -133,9 +133,9 @@ class UFSRegridder(ABC):
         Args:
             ds_in (xarray.Dataset): Input xarray Dataset to regrid.
             ds_rot (xarray.Dataset): Dataset containing rotation angles
-            rg_tt (xesmf.Regridder): Regridder object mapping t-points to output grid
-            rg_ut (xesmf.Regridder): Regridder object mapping u-points to t-points
-            rg_vt (xesmf.Regridder): Regridder object mapping v-points to t-points
+            rg_tt (xregrid.Regridder): Regridder object mapping t-points to output grid
+            rg_ut (xregrid.Regridder): Regridder object mapping u-points to t-points
+            rg_vt (xregrid.Regridder): Regridder object mapping v-points to t-points
             coords_xy (set): A list of spatial coordinate names used in ds_in
             variable_map (dict): A dictionary mapping vector field names to a set e.g. sea-surface velocity
                        "SSU": ("SSV", "U"),

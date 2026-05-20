@@ -46,12 +46,12 @@ class Transformer:
             if len(unrecognized) > 0:
                 raise NotImplementedError(f"Transformer.__init__: the following mappings are not recognized or not implemented: {unrecognized}")
 
-        # if we want to do horizontal regridding, check if xesmf is installed
+        # if we want to do horizontal regridding, check if xregrid is installed
         if "horizontal_regrid" in names:
             try:
-                import xesmf
+                import xregrid
             except ImportError:
-                raise ImportError(f"Transformer.__init__: Could not 'import xesmf', but this is needed for 'horizontal_grid' transformations. Install xesmf with\n'conda install -c conda-forge xesmf'")
+                raise ImportError(f"Transformer.__init__: Could not 'import xregrid', but this is needed for 'horizontal_regrid' transformations. Install xregrid with\n'pip install xregrid'")
 
         self.names = names
         self.options = options
